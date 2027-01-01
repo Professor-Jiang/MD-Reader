@@ -12,6 +12,18 @@ MarkNote 是一款本地优先的 macOS 笔记与开发工具应用。使用 Mar
 - XML 工具支持格式化、校验、树形浏览和导出
 - 浅色、深色、护眼外观及多种正文宽度
 
+## 安装
+
+下载与你的 Mac 架构匹配的 DMG（Apple Silicon 使用 arm64，Intel 使用 x86_64）。打开 DMG，将 MarkNote 拖入 Applications 文件夹即可。
+
+当前仓库提供源码，DMG 可由开发者使用以下命令生成。
+
+```sh
+./scripts/package-dmg.sh
+```
+
+生成文件位于 dist/。本地构建采用 ad-hoc 签名，正式分发仍需 Developer ID 签名和公证。
+
 ## 环境
 
 macOS 13 或更新版本，安装 Xcode Command Line Tools。
