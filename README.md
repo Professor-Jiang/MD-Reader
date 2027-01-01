@@ -14,7 +14,9 @@ MarkNote 是一款本地优先的 macOS 笔记与开发工具应用。使用 Mar
 
 ## 安装
 
-下载与你的 Mac 架构匹配的 DMG（Apple Silicon 使用 arm64，Intel 使用 x86_64）。打开 DMG，将 MarkNote 拖入 Applications 文件夹即可。
+安装包发布后，可在 [GitHub Releases](https://github.com/Professor-Jiang/MD-Reader/releases) 下载 DMG。选择与你的 Mac 架构匹配的版本，Apple Silicon 使用 arm64，Intel 使用 x86_64。打开 DMG，将 MarkNote 拖入 Applications 文件夹即可。
+
+当前尚未发布 Release 安装包。
 
 当前仓库提供源码，DMG 可由开发者使用以下命令生成。
 
