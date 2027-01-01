@@ -1,0 +1,18 @@
+import { JSDOM } from 'jsdom';
+import { build } from 'esbuild';
+const dom = new JSDOM('<main id="host"></main>',{pretendToBeVisual:true});
+for (const key of ['window','document','navigator','HTMLElement','HTMLImageElement','SVGElement','Element','Node','NodeList','Document','DocumentFragment','DOMParser','MutationObserver','getComputedStyle']) Object.defineProperty(globalThis,key,{value:dom.window[key],configurable:true});
+globalThis.requestAnimationFrame=dom.window.requestAnimationFrame.bind(dom.window);
+globalThis.cancelAnimationFrame=dom.window.cancelAnimationFrame.bind(dom.window);
+const bundle=await build({entryPoints:['workflow.js'],bundle:true,write:false,format:'cjs',platform:'browser'});
+const mod={exports:{}};
+new Function('module','exports',bundle.outputFiles[0].text)(mod,mod.exports);
+let saved;
+const dispose=mod.exports.renderWorkflow(document.querySelector('#host'),'{"title":"Test","nodes":[],"edges":[]}',value=>saved=JSON.parse(value));
+const button=[...document.querySelectorAll('button')].find(b=>b.textContent==='添加节点');
+if (!button) throw Error('Missing add button');
+button.click();
+if(saved?.nodes?.length!==1) throw Error('Node was not saved');
+console.log('添加节点并写入数据成功',saved.nodes[0].id);
+dispose();
+dom.window.close();

@@ -1,0 +1,10 @@
+.build/
+.DS_Store
+dist/
+Editor/node_modules/
+
+# Local notes and their attachments
+*.md
+*.markdown
+!README.md
+attachments/

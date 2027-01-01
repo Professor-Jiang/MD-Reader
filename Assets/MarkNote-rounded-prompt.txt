@@ -1,0 +1,3 @@
+Built-in image_gen edit, transparent_background=true.
+Edit target: MarkNote-logo.png.
+Preserve the charcoal bird/e logo. Give the pale warm gray background a macOS rounded-square silhouette with smooth corners and transparent exterior, about 55px outer margin and 200px corner radius on a 1024px square. No added symbols or text.
